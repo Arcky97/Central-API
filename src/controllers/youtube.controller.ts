@@ -160,10 +160,7 @@ export class YoutubeController {
     const created = await YoutubeService.addGoalProfile(account.channelId, updateData);
     if (!created) return res.status(404).json({ success: false, message: "YouTube channel not found" });
 
-    res.status(201).json({
-      success: true,
-      message: `Youtube goal profile added successfully!`
-    });
+    res.status(201).json(created);
   }
 
   static async updateGoalProfile(req: AuthRequest, res: Response) {

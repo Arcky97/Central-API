@@ -133,10 +133,14 @@ export class YoutubeService {
 
   static async addGoalProfile(channelId: string, goalProfileData: Omit<CreateYoutubeGoalProfile, "channelId">) {
     const channel = await channelRepo.getByChannelId(channelId);
-    if (!channel) return false;
+    if (!channel) return null;
 
-    await goalProfileRepo.create({ ...goalProfileData, channelId: channel.id });
-    return true;
+    const result = await goalProfileRepo.create({ ...goalProfileData, channelId: channel.id });
+
+    return goalProfileRepo.findOne({
+      id: result.insertId,
+      channelId: channel.id
+    });
   }
 
   static async updateGoalProfile(goalProfileId: number, channelId: string, goalProfileData: UpdateYoutubeGoalProfile) {
