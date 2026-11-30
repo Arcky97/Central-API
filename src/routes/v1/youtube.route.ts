@@ -4,7 +4,6 @@ import { YoutubeController } from "../../controllers/youtube.controller";
 import { YoutubeSyncController } from "../../controllers/youtube-sync.controller";
 import { requireScope } from "../../middleware/requireScope";
 import { YoutubeOAuthController } from "../../controllers/youtube-oauth.controller";
-import { AuthController } from "../../controllers/auth.controller";
 import { env } from "../../config/env";
 import { authenticateJWT } from "../../middleware/jwt";
 
@@ -135,7 +134,7 @@ if (env.NODE_ENV === "development") {
 
 router.get(
   "/oauth/callback",
-  asyncHandler(AuthController.youtubeCallback)
+  asyncHandler(YoutubeOAuthController.youtubeCallback)
 );
 
 export default router;

@@ -40,5 +40,10 @@ export const env = {
   JWT_SECRET: required("JWT_SECRET"),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "7d",
   FRONTEND_URL: process.env.FRONTEND_URL ?? "http://localhost:3002",
-  AUTH_COOKIE_DOMAIN: process.env.AUTH_COOKIE_DOMAIN
+  AUTH_COOKIE_DOMAIN: process.env.AUTH_COOKIE_DOMAIN,
+
+  GOOGLE_CLIENT_ID: required("GOOGLE_CLIENT_ID"),
+  GOOGLE_CLIENT_SECRET: required("GOOGLE_CLIENT_SECRET"),
+  GOOGLE_REDIRECT_URI: required("GOOGLE_REDIRECT_URI"),
+  GOOGLE_JWT_SECRET: required("GOOGLE_JWT_SECRET")
 };

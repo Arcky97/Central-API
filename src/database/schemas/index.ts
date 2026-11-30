@@ -28,6 +28,7 @@ import { youtubeVideosSchema } from "./analytics/youtubeVideos";
 import { authUsersSchema } from "./auth/authUsers";
 import { discordAccountsSchema } from "./auth/discordAccounts";
 import { youtubeAccountsSchema } from "./auth/youtubeAccounts";
+import { googleAccountsSchema } from "./auth/googleAccounts";
 
 export const schemas = [
   botRepliesSchema,
@@ -62,5 +63,7 @@ export const schemas = [
 
   authUsersSchema,
   discordAccountsSchema,
-  youtubeAccountsSchema
+  youtubeAccountsSchema,
+
+  googleAccountsSchema
 ];
