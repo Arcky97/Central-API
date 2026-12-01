@@ -13,7 +13,7 @@ export interface OAuthUser<TMetadata  = unknown> {
 }
 
 export interface OAuthClient<TMetadata = unknown> {
-  getAuthorizationUrl(state?: string, forceAccountSelection?: boolean): string;
+  getAuthorizationUrl(state?: string, prompt?: "select_account" | "consent"): string;
 
   exchangeCode(code: string): Promise<OAuthTokens>;
 

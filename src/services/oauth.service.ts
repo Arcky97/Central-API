@@ -5,11 +5,11 @@ export class OAuthService {
   static getAuthorizationUrl(
     provider: OAuthProvider,
     state?: string,
-    forceAccountSelection?: boolean
+    prompt?: "select_account" | "consent"
   ) {
     const client = getOAuthClient(provider);
 
-    return client.getAuthorizationUrl(state, forceAccountSelection);
+    return client.getAuthorizationUrl(state, prompt);
   }
 
   static async authenticate<TMetadata>(

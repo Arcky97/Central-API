@@ -14,7 +14,7 @@ export class YoutubeOAuthClient implements OAuthClient<YoutubeOAuthMetadata> {
     env.YOUTUBE_REDIRECT_URI
   );
 
-  getAuthorizationUrl(state?: string, forceAccountSelection?: boolean): string {
+  getAuthorizationUrl(state?: string, prompt?: "select_account" | "consent"): string {
     return this.oauth2.generateAuthUrl({
       access_type: "offline",
       // No "prompt: consent" here: forcing the consent screen on every login re-triggers
@@ -23,7 +23,9 @@ export class YoutubeOAuthClient implements OAuthClient<YoutubeOAuthMetadata> {
       // time a user authorizes, or after they've revoked access, without this flag.
       // "select_account" is only added for the explicit "change account" flow, so Google
       // shows its account chooser instead of silently reusing the current session.
-      ...(forceAccountSelection ? { prompt: "select_account" } : {}),
+      // "consent" is used only as a retry when Google skipped the refresh token for an
+      // account we have no stored token for (e.g. access was granted before a DB reset).
+      ...(prompt ? { prompt } : {}),
       scope: [
         "openid",
         "https://www.googleapis.com/auth/youtube.readonly",

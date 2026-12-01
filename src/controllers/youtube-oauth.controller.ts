@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { AuthService } from "../services/auth.service";
+import { AuthService, MissingRefreshTokenError } from "../services/auth.service";
 import { OAuthService } from "../services/oauth.service";
 import { YoutubeOAuthMetadata } from "../clients/oauth/oauth.type";
 import { oauth2Client } from "../clients/youtube/oauth";
@@ -16,7 +16,7 @@ import { getCookie, parseExpiresInToSeconds, serializeAuthCookie } from "../util
 const stateCookieName = "youtube_oauth_state";
 const redirectCookieName = "youtube_oauth_redirect";
 const sessionCookieName = "auth_session";
-const allowedRedirects = new Set(["/"]);
+const allowedRedirects = new Set(["/", "/youtube"]);
 
 const sessionCookieMaxAge = parseExpiresInToSeconds(env.JWT_EXPIRES_IN);
 const youtubeChannelRepo = new YoutubeChannelRepository();
@@ -28,8 +28,12 @@ export class YoutubeOAuthController {
     const redirect = typeof req.query.redirect === "string" && allowedRedirects.has(req.query.redirect)
       ? req.query.redirect
       : "/";
-    const forceAccountSelection = req.query.account === "change";
-    const url = OAuthService.getAuthorizationUrl("youtube", state, forceAccountSelection);
+    const prompt = req.query.consent === "1"
+      ? "consent"
+      : req.query.account === "change"
+        ? "select_account"
+        : undefined;
+    const url = OAuthService.getAuthorizationUrl("youtube", state, prompt);
 
     res.setHeader("Set-Cookie", [
       serializeAuthCookie(stateCookieName, state, 600),
@@ -78,7 +82,18 @@ export class YoutubeOAuthController {
       ...(tokens.refreshToken ? { refreshToken: tokens.refreshToken } : {})
     };
 
-    const authUser = await AuthService.loginWithYoutube(youtubeAuthData);
+    let authUser;
+
+    try {
+      authUser = await AuthService.loginWithYoutube(youtubeAuthData);
+    } catch (error) {
+      if (error instanceof MissingRefreshTokenError) {
+        // Google already granted this app earlier and skipped the refresh token; retry once with consent.
+        res.setHeader("Set-Cookie", serializeAuthCookie(redirectCookieName, "", 0));
+        return res.redirect(`${env.FRONTEND_URL}/api/auth/youtube/login?redirect=${encodeURIComponent(redirectPath)}&consent=1`);
+      }
+      throw error;
+    }
 
     if (!authUser.user) {
       return res.status(500).json({

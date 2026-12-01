@@ -5,6 +5,12 @@ import { DiscordOAuthData, YoutubeOAuthData } from "../types/oauth.type";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 
+export class MissingRefreshTokenError extends Error {
+  constructor() {
+    super("YouTube authorization did not return a refresh token.");
+  }
+}
+
 const youtubeRepo = new YoutubeAccountRepository();
 const discordRepo = new DiscordAccountRepository();
 const authUserRepo = new AuthUserRepository();
@@ -51,7 +57,7 @@ export class AuthService {
     }
 
     if (!data.refreshToken) {
-      throw new Error("YouTube authorization did not return a refresh token.");
+      throw new MissingRefreshTokenError();
     }
 
     const authUserId = await this.createAuthUser();

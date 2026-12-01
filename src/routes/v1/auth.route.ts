@@ -14,27 +14,21 @@ router.use(requireScope("website", "admin"));
 // YouTube OAuth flow
 router.get("/youtube/login", asyncHandler(YoutubeOAuthController.youtubeLogin));
 router.get("/youtube/callback", asyncHandler(YoutubeOAuthController.youtubeCallback));
-router.post("/logout", asyncHandler(SessionController.logout));
+router.post("/youtube/logout", asyncHandler(SessionController.logout));
+router.get("/youtube/me", authenticateJWT, asyncHandler(SessionController.getProfile));
 
 // Discord OAuth flow
 //router.get("/discord/login", asyncHandler(DiscordOAuthController.discordLogin));
 //router.get("/discord/callback", asyncHandler(DiscordOAuthController.discordCallback));
 
-// User profile (requires authentication)
-router.get("/me", authenticateJWT, asyncHandler(SessionController.getProfile));
-
 // Google OAuth flow
 router.get("/google/login", asyncHandler(GoogleAuthController.login));
 router.post("/google/callback", asyncHandler(GoogleAuthController.callback));
 router.get(
-  "/google/me", 
-  authenticateGoogleSession, 
+  "/google/me",
+  authenticateGoogleSession,
   asyncHandler(SessionController.getGoogleProfile)
 );
-
-router.get(
-  "/google/logout",
-  asyncHandler(SessionController.googleLogout)
-);
+router.post("/google/logout", asyncHandler(SessionController.googleLogout));
 
 export default router;
