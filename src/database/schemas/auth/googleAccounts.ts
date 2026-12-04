@@ -12,19 +12,37 @@ export const googleAccountsSchema: TableSchema = {
       primaryKey: true,
       autoIncrement: true
     },
+
+    googleAccountId: {
+      type: "CHAR(64)",
+      nullable: false
+    },
+
     googleSubjectHash: {
       type: "CHAR(64)",
       nullable: false
     },
+
     createdAt: {
       type: "TIMESTAMP",
       default: "CURRENT_TIMESTAMP"
+    },
+
+    updatedAt: {
+      type: "TIMESTAMP",
+      default: "CURRENT_TIMESTAMP",
+      onUpdate: "CURRENT_TIMESTAMP"
     }
   },
   indexes: [
     {
       name: "idx_finance_google_subject",
       columns: ["googleSubjectHash"],
+      unique: true
+    },
+    {
+      name: "idx_google_auth_user",
+      columns: ["authUserId"],
       unique: true
     }
   ]

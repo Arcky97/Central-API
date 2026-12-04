@@ -33,6 +33,7 @@ export type TableName =
   | "authUsers"
   | "youtubeAccounts"
   | "discordAccounts"
+  | "googleAccounts"
   | "syncJobs"
 
 export interface SchemaColumn {
