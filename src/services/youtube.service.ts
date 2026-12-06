@@ -16,7 +16,6 @@ const channelSnapshotRepo = new YoutubeChannelAnalyticsSnapshotRepository();
 const goalProfileRepo = new YoutubeGoalProfileRepository();
 const playlistRepo = new YoutubePlaylistRepository();
 
-
 export class YoutubeService {
   static async getChannel(channelId: string) {
     return channelRepo.getByChannelId(channelId);

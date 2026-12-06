@@ -29,6 +29,7 @@ import { authUsersSchema } from "./auth/authUsers";
 import { discordAccountsSchema } from "./auth/discordAccounts";
 import { youtubeAccountsSchema } from "./auth/youtubeAccounts";
 import { googleAccountsSchema } from "./auth/googleAccounts";
+import { financeItemsSchema } from "./core/financeItems";
 
 export const schemas = [
   botRepliesSchema,
@@ -47,6 +48,7 @@ export const schemas = [
   projectUpdatesSchema,
   reactionRolesSchema,
   userStatsSchema,
+  financeItemsSchema,
   
   apiAuthFailuresSchema,
   apiRequestsSchema,

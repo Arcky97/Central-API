@@ -11,6 +11,7 @@ export type TableName =
   | "doggoBoardPins"
   | "doggoBoardSettings"
   | "eventEmbeds"
+  | "financeItems"
   | "generatedEmbeds"
   | "guildLogging"
   | "guildSettings"
