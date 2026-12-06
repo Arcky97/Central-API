@@ -3,8 +3,7 @@ import { env } from "../config/env";
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import { Request, Response } from "express";
 import { getCookie } from "../utils/auth-cookies";
-import { getPool } from "../database/pools";
-import { ResultSetHeader } from "mysql2";
+import { googleAccountRepository } from "../database/repositories/auth/googleAccountRepository";
 import jwt from "jsonwebtoken";
 
 const stateCookieName = "google_oauth_state";
@@ -16,6 +15,7 @@ const sessionLifetimeSeconds = 8 * 60 * 60;
 
 const sessionIssuer = "arcky-tech-central-api";
 const sessionAudience = "arcky-tech-google-session";
+const googleAccounts = new googleAccountRepository();
 
 const cookieOptions = {
   httpOnly: true,
@@ -144,14 +144,12 @@ export class GoogleAuthController {
       .update(payload.sub)
       .digest("hex");
 
-    const [result] = await getPool("auth").execute<ResultSetHeader>(
-      `INSERT INTO googleAccounts (googleSubjectHash)
-      VALUES (?)
-      ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
-      [googleSubjectHash]
+    const account = await googleAccounts.getOrCreateBySubjectHash(
+      googleSubjectHash,
+      randomBytes(16).toString("hex")
     );
 
-    if ( !Number.isSafeInteger(result.insertId) || result.insertId <= 0) {
+    if (!Number.isSafeInteger(account.id) || account.id <= 0) {
       throw new Error("Could not identify the google user.");
     }
 
@@ -160,7 +158,7 @@ export class GoogleAuthController {
       env.GOOGLE_JWT_SECRET,
       {
         algorithm: "HS256",
-        subject: String(result.insertId),
+        subject: String(account.id),
         issuer: sessionIssuer,
         audience: sessionAudience,
         expiresIn: sessionLifetimeSeconds

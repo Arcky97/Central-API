@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 
 export interface GoogleSessionRequest extends Request {
-  publicId?: number;
+  googleAccountId?: number;
 }
 
 export function authenticateGoogleSession(
@@ -49,6 +49,6 @@ export function authenticateGoogleSession(
     });
   }
 
-  req.publicId = Number(subject);
+  req.googleAccountId = Number(subject);
   next();
 }

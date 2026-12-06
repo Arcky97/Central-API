@@ -3,13 +3,12 @@ import { AuthRequest } from "../middleware/jwt";
 import { AuthService } from "../services/auth.service";
 import { serializeAuthCookie } from "../utils/auth-cookies";
 
-import type { RowDataPacket } from "mysql2";
-
 import { env } from "../config/env";
-import { getPool } from "../database/pools";
 import { GoogleSessionRequest } from "../middleware/google-session";
+import { googleAccountRepository } from "../database/repositories/auth/googleAccountRepository";
 
 const sessionCookieName = "auth_session";
+const googleAccounts = new googleAccountRepository();
 
 export class SessionController {
   static async logout(_req: Request, res: Response) {
@@ -42,19 +41,16 @@ export class SessionController {
   }
 
   static async getGoogleProfile(req: GoogleSessionRequest, res: Response) {
-    if (!req.publicId) {
+    if (!req.googleAccountId) {
       return res.status(401).json({
         success: false,
         message: "Not signed in."
       });
     }
 
-    const [accounts] = await getPool("auth").execute<RowDataPacket[]>(
-      "SELECT id FROM googleAccounts WHERE id = ? LIMIT 1",
-      [req.publicId]
-    );
+    const account = await googleAccounts.findOne({ id: req.googleAccountId });
 
-    if (!accounts[0]) {
+    if (!account) {
       return res.status(401).json({
         success: false,
         message: "Google account no longer exists."
@@ -66,7 +62,7 @@ export class SessionController {
     return res.json({
       success: true,
       user: {
-        publicId: String(req.publicId)
+        publicId: account.publicId
       }
     });
   }

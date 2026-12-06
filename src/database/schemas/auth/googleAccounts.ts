@@ -41,11 +41,6 @@ export const googleAccountsSchema: TableSchema = {
       unique: true
     },
     {
-      name: "idx_google_auth_user",
-      columns: ["authUserId"],
-      unique: true
-    },
-    {
       name: "idx_google_public_id",
       columns: ["publicId"],
       unique: true
