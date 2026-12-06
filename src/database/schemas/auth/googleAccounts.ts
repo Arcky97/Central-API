@@ -13,8 +13,8 @@ export const googleAccountsSchema: TableSchema = {
       autoIncrement: true
     },
 
-    googleAccountId: {
-      type: "CHAR(64)",
+    publicId: {
+      type: "CHAR(32)",
       nullable: false
     },
 
@@ -43,6 +43,11 @@ export const googleAccountsSchema: TableSchema = {
     {
       name: "idx_google_auth_user",
       columns: ["authUserId"],
+      unique: true
+    },
+    {
+      name: "idx_google_public_id",
+      columns: ["publicId"],
       unique: true
     }
   ]

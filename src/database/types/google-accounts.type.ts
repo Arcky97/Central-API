@@ -1,6 +1,6 @@
 export interface GoogleAccountRow {
   id: number;
-  googleAccountId: string;
+  publicId: string;
   googleSubjectHash: string;
   createdAt: Date;
   updatedAt: Date;

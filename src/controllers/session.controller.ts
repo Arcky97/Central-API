@@ -42,7 +42,7 @@ export class SessionController {
   }
 
   static async getGoogleProfile(req: GoogleSessionRequest, res: Response) {
-    if (!req.googleAccountId) {
+    if (!req.publicId) {
       return res.status(401).json({
         success: false,
         message: "Not signed in."
@@ -51,7 +51,7 @@ export class SessionController {
 
     const [accounts] = await getPool("auth").execute<RowDataPacket[]>(
       "SELECT id FROM googleAccounts WHERE id = ? LIMIT 1",
-      [req.googleAccountId]
+      [req.publicId]
     );
 
     if (!accounts[0]) {
@@ -66,7 +66,7 @@ export class SessionController {
     return res.json({
       success: true,
       user: {
-        googleAccountId: String(req.googleAccountId)
+        publicId: String(req.publicId)
       }
     });
   }

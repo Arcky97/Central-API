@@ -1,7 +1,7 @@
 import z from "zod";
 
 export const getAllFinanceItemsSchema = z.object({
-  googleAccountId: z.string().min(1)
+  publicId: z.string().min(1)
 });
 
 export const getFinanceItemSchema = z.object({

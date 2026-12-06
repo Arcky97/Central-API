@@ -6,7 +6,7 @@ export class googleAccountRepository extends Repository<GoogleAccountRow, Create
     super("googleAccounts", "auth");
   }
 
-  async getBygoogleAccountId(googleAccountId: number) {
-    return this.findOne({ googleAccountId })
+  async getByPublicId(publicId: number) {
+    return this.findOne({ publicId })
   }
 }

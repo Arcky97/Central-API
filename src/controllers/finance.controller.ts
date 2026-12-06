@@ -13,7 +13,7 @@ export class FinanceController {
     const account = await this.getAccount(req, res);
     if (!account) return;
 
-    const items = await FinanceService.getAllFinanceItems(account.googleAccountId);
+    const items = await FinanceService.getAllFinanceItems(account.publicId);
 
     res.json(items);
   }
@@ -30,7 +30,7 @@ export class FinanceController {
     if (!account) return;
 
     const updatedData = removeUndefined(data);
-    const created = FinanceService.addFinanceItem(account.googleAccountId, updatedData);
+    const created = FinanceService.addFinanceItem(account.publicId, updatedData);
     if (!created) return res.status(404).json({ success: false, message: "Google Account not found." });
 
     res.status(201).json(created);
@@ -45,13 +45,13 @@ export class FinanceController {
   }
 
   private static async getAccount(req: GoogleSessionRequest, res: Response) {
-    const googleAccountId = (req as GoogleSessionRequest).googleAccountId;
-    if (!googleAccountId) {
+    const publicId = (req as GoogleSessionRequest).publicId;
+    if (!publicId) {
       res.status(401).json({ success: false, message: "Authentication required" });
       return null;
     }
 
-    const account = financeAccountRepo.getBygoogleAccountId(googleAccountId);
+    const account = financeAccountRepo.getByPublicId(publicId);
     if (!account) {
       res.status(404).json({ success: false, message: "no connected Google account found;"});
       return null;
