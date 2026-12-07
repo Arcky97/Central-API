@@ -138,7 +138,6 @@ export class YoutubeController {
     const profiles = await YoutubeService.getAllGoalProfiles(account.channelId);
 
     res.json(profiles);
-
   }
 
   static async getGoalProfile(req: AuthRequest, res: Response) {

@@ -9,9 +9,7 @@ const router = Router();
 router.use(requireScope("website", "admin"));
 router.use(authenticateGoogleSession);
 
-router.get("/", asyncHandler(FinanceController.getAllFinanceItems));
-
-router.get("/month/:month", asyncHandler(FinanceController.getFinanceItemsForMonth));
+router.get("/{/:date}", asyncHandler(FinanceController.getAllFinanceItems));
 
 router.post("/", asyncHandler(FinanceController.createFinanceItem));
 
