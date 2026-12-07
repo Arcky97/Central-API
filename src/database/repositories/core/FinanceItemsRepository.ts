@@ -7,6 +7,11 @@ export class FinanceItemsRepository extends Repository<FinanceItemRow, CreateFin
     super("financeItems", "core");
   }
 
+  protected mapRow(row: FinanceItemRow): PublicFinanceItem {
+    const { id: _id, ...item } = row;
+    return item;
+  }
+  
   async findManyByDate(userId: string, from: Date, to: Date, limit?: number): Promise<PublicFinanceItem[]> {
     let sql = `
       SELECT * 

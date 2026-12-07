@@ -3,7 +3,7 @@ export interface FinanceItemRow {
   itemId: string;
   userId: string;
   name: string;
-  type: "income" | "expense"
+  type: "income" | "expense";
   amountMinor: number;
   currency: string;
   method: string;
@@ -23,4 +23,4 @@ export type CreateFinanceItem = Omit<FinanceItemRow,
 export type UpdateFinanceItem = Partial<CreateFinanceItem>;
 
 // Public DTO
-export type PublicFinanceItem = Omit<FinanceItemRow, "id">
+export type PublicFinanceItem = Omit<FinanceItemRow, "id">;
