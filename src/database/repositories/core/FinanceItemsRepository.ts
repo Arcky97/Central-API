@@ -22,7 +22,7 @@ export class FinanceItemsRepository extends Repository<FinanceItemRow, CreateFin
     ];
 
     if (limit !== undefined) {
-      sql += `LIMIT = ?`;
+      sql += `LIMIT ?`;
       params.push(limit);
     }
 

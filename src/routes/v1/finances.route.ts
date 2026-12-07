@@ -13,6 +13,8 @@ router.get("/{/:date}", asyncHandler(FinanceController.getAllFinanceItems));
 
 router.post("/", asyncHandler(FinanceController.createFinanceItem));
 
-router.patch("/:itemid", asyncHandler(FinanceController.updateFinanceItem));
+router.patch("/:itemId", asyncHandler(FinanceController.updateFinanceItem));
 
-router.delete("/:itemid", asyncHandler(FinanceController.removeFinanceItem));
+router.delete("/:itemId", asyncHandler(FinanceController.removeFinanceItem));
+
+export default router;

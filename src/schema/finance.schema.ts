@@ -15,8 +15,6 @@ export const getFinanceItemSchema = z.object({
 });
 
 export const getFinanceItemCreateSchema = z.object({
-  itemId: z.string().min(1),
-  userId: z.string().min(1),
   name: z.string(),
   type: z.enum(["income", "expense"]),
   amountMinor: z.number(),

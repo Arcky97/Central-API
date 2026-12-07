@@ -1,5 +1,6 @@
 import { FinanceItemsRepository } from "../database/repositories/core/FinanceItemsRepository";
 import { CreateFinanceItem, PublicFinanceItem, UpdateFinanceItem } from "../database/types/finance-items.type";
+import { randomBytes } from "node:crypto";
 
 const FinanceItemRepo = new FinanceItemsRepository();
 
@@ -14,12 +15,35 @@ export class FinanceService {
     return FinanceItemRepo.findManyByDate(userId, from, to, limit);
   }
 
-  static async addFinanceItem(data: CreateFinanceItem) {
-    return FinanceItemRepo.create(data);
+  static async addFinanceItem(
+    userId: string,
+    data: Omit<CreateFinanceItem, "itemId" | "userId">
+  ): Promise<PublicFinanceItem> {
+    const itemId = randomBytes(16).toString("hex");
+
+    await FinanceItemRepo.create({
+      ...data,
+      itemId,
+      userId
+    });
+
+    const item = await FinanceItemRepo.findOne({ itemId, userId });
+    if (!item) {
+      throw new Error("Could not retrieve the finance item after creation.");
+    }
+
+    return item;
   }
 
   static async updateFinanceItem(userId: string, itemId: string, data: UpdateFinanceItem) {
-    return FinanceItemRepo.updateWhere({ userId, itemId }, data);
+    const item = await FinanceItemRepo.findOne({
+      userId, itemId
+    });
+
+    if (!item) return false;
+
+    await FinanceItemRepo.updateWhere({ userId, itemId }, data);
+    return true;
   }
 
   static async removeFinanceItem(userId: string, itemId: string) {

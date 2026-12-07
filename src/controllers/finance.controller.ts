@@ -36,7 +36,7 @@ export class FinanceController {
     if (!account) return;
 
     const updatedData = removeUndefined(data);
-    const created = FinanceService.addFinanceItem(updatedData);
+    const created = await FinanceService.addFinanceItem(account.publicId, updatedData);
     if (!created) return res.status(404).json({ success: false, message: "Google Account not found." });
 
     res.status(201).json(created);
@@ -51,7 +51,7 @@ export class FinanceController {
     if (!account) return;
 
     const updatedData = removeUndefined(data);
-    const updated = FinanceService.updateFinanceItem(account.publicId, itemId, updatedData);
+    const updated = await FinanceService.updateFinanceItem(account.publicId, itemId, updatedData);
 
     if (!updated) return res.status(404).json({ success: false, message: "Finance Item not found."});
 
