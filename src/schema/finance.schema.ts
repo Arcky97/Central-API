@@ -25,15 +25,24 @@ export const getFinanceItemSchema = z.object({
     .optional()
 });
 
+export const getFinanceItemCreateSchema = z.object({
+  name: z.string().trim().min(1),
+  type: z.enum(["income", "expense"]),
+  amountMinor: z.number().int().nonnegative(),
+  currency: z.string().trim().length(3).transform(value => value.toUpperCase()),
+  method: z.string().trim().min(1),
+  transactionDate: z.coerce.date()
+});
+
 export const getFinanceItemParamSchema = z.object({
   itemId: z.string().min(1)
 });
 
 export const getFinanceItemUpdateBodySchema = z.object({
-  name: z.string(),
+  name: z.string().trim().min(1).optional(),
   type: z.enum(["income", "expense"]).optional(),
-  amountMinor: z.number().optional(),
-  currency: z.string().optional(),
-  method: z.string().optional(),
-  transactionDate: z.date().optional()
-})
+  amountMinor: z.number().int().nonnegative().optional(),
+  currency: z.string().trim().length(3).transform(value => value.toUpperCase()).optional(),
+  method: z.string().trim().min(1).optional(),
+  transactionDate: z.coerce.date().optional()
+}).refine(data => Object.keys(data).length > 0, "At least one field is required");
