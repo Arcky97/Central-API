@@ -50,7 +50,7 @@ export const financeItemsSchema: TableSchema = {
     },
 
     transactionDate: {
-      type: "DATE",
+      type: "CHAR(10)",
       nullable: false 
     },
 

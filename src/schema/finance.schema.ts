@@ -31,7 +31,7 @@ export const getFinanceItemCreateSchema = z.object({
   amountMinor: z.number().int().nonnegative(),
   currency: z.string().trim().length(3).transform(value => value.toUpperCase()),
   method: z.string().trim().min(1),
-  transactionDate: z.coerce.date()
+  transactionDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 });
 
 export const getFinanceItemParamSchema = z.object({
@@ -44,5 +44,5 @@ export const getFinanceItemUpdateBodySchema = z.object({
   amountMinor: z.number().int().nonnegative().optional(),
   currency: z.string().trim().length(3).transform(value => value.toUpperCase()).optional(),
   method: z.string().trim().min(1).optional(),
-  transactionDate: z.coerce.date().optional()
+  transactionDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 }).refine(data => Object.keys(data).length > 0, "At least one field is required");

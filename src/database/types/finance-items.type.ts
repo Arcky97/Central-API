@@ -7,7 +7,7 @@ export interface FinanceItemRow {
   amountMinor: number;
   currency: string;
   method: string;
-  transactionDate: Date;
+  transactionDate: string;
   createdAt: Date;
   updatedAt: Date;
 }
