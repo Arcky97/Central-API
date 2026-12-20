@@ -1,6 +1,7 @@
 import { query } from "../../query";
 import { CreateFinanceItem, FinanceItemRow, PublicFinanceItem, UpdateFinanceItem } from "../../types/finance-items.type";
 import { Repository } from "../base/Repository";
+import { formatDateOnly } from "../../utils/formatDateOnly";
 
 export class FinanceItemsRepository extends Repository<FinanceItemRow, CreateFinanceItem, UpdateFinanceItem, PublicFinanceItem> {
   constructor() {
@@ -20,10 +21,10 @@ export class FinanceItemsRepository extends Repository<FinanceItemRow, CreateFin
         AND transactionDate >= ?
         AND transactionDate < ?`;
     
-    const params: (string | Date | number)[] = [
+    const params: (string | number)[] = [
       userId,
-      from,
-      to
+      formatDateOnly(from),
+      formatDateOnly(to)
     ];
 
     if (limit !== undefined) {
